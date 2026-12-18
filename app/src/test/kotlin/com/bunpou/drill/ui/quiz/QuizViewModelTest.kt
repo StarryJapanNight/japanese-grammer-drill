@@ -17,7 +17,6 @@ class QuizViewModelTest {
     val settings = DrillSettings(
       selectedLevels = setOf(JlptLevel.N5),
       questionCount = 2,
-      autoConvertRomaji = true,
     )
     val vm = QuizViewModel(settings, statsRepo)
 
@@ -37,8 +36,7 @@ class QuizViewModelTest {
     vm.nextQuestion()
     val secondItem = vm.uiState.value.currentItem!!
     assertEquals(secondItem.word.sentencePrefix(showKanji = true), vm.uiState.value.userInput)
-    vm.onInputChanged("${vm.uiState.value.sentencePrefill}${secondItem.result.romajiForm}")
-    assertTrue(vm.uiState.value.liveKanaPreview.isNotBlank())
+    vm.onInputChanged("${vm.uiState.value.sentencePrefill}${secondItem.result.kanjiForm}")
     vm.submitAnswer()
 
     val afterRight = vm.uiState.value

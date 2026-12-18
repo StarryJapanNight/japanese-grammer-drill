@@ -31,9 +31,13 @@ class ConjugationEngineTest {
   @Test
   fun irregularVerbsSuruAndKuruN5ToN3() {
     // 来る
+    assertEquals("来ます", conjugate("v_kuru", "n5_masu").kanjiForm)
     assertEquals("きます", conjugate("v_kuru", "n5_masu").kanaForm)
+    assertEquals("来ない", conjugate("v_kuru", "n5_nai").kanjiForm)
     assertEquals("こない", conjugate("v_kuru", "n5_nai").kanaForm)
+    assertEquals("来た", conjugate("v_kuru", "n5_ta").kanjiForm)
     assertEquals("きた", conjugate("v_kuru", "n5_ta").kanaForm)
+    assertEquals("来よう", conjugate("v_kuru", "n4_volitional").kanjiForm)
     assertEquals("こられる", conjugate("v_kuru", "n4_potential").kanaForm)
     assertEquals("こさせる", conjugate("v_kuru", "n4_causative").kanaForm)
     assertEquals("こい", conjugate("v_kuru", "n4_imperative").kanaForm)
@@ -81,29 +85,28 @@ class ConjugationEngineTest {
   }
 
   @Test
-  fun evaluateAnswerAcceptsFullSentenceKanjiKanaAndRomaji() {
+  fun evaluateAnswerAcceptsFullSentenceKanjiAndKanaOnly() {
     val word = VocabularyCatalog.findById("v_taberu")!! // 朝ごはんを___。
     val form = GrammarCatalog.findById("n4_nakereba")!!
     val item = DrillItem(word, form, ConjugationEngine.conjugate(word, form))
 
-    // Full sentence in Kanji, Kana, mixed prefix + romaji, and full romaji
+    // Full sentence in Kanji and Kana is accepted; romaji or ending-only is rejected
     assertTrue(ConjugationEngine.evaluateAnswer(item, "朝ごはんを食べなければならない。").isCorrect)
     assertTrue(ConjugationEngine.evaluateAnswer(item, "朝ごはんを食べなければならない").isCorrect)
-    assertTrue(ConjugationEngine.evaluateAnswer(item, "朝ごはんをtabenakerebanaranai").isCorrect)
     assertTrue(ConjugationEngine.evaluateAnswer(item, "あさごはんをたべなければならない").isCorrect)
-    assertTrue(ConjugationEngine.evaluateAnswer(item, "asagohanwotabenakerebanaranai").isCorrect)
-    assertTrue(ConjugationEngine.evaluateAnswer(item, "asagohan'otabenakutewaikenai").isCorrect)
+    assertTrue(ConjugationEngine.evaluateAnswer(item, "朝ごはんを食べなくてはいけない").isCorrect)
+    assertFalse(ConjugationEngine.evaluateAnswer(item, "朝ごはんをtabenakerebanaranai").isCorrect)
+    assertFalse(ConjugationEngine.evaluateAnswer(item, "asagohanwotabenakerebanaranai").isCorrect)
     // Ending verb alone without the sentence prefix is rejected
     assertFalse(ConjugationEngine.evaluateAnswer(item, "食べなければならない").isCorrect)
-    assertFalse(ConjugationEngine.evaluateAnswer(item, "tabenakerebanaranai").isCorrect)
 
     val kuru = VocabularyCatalog.findById("v_kuru")!! // 日本へ___。
     val tewa = GrammarCatalog.findById("n5_tewaikenai")!!
     val tewaItem = DrillItem(kuru, tewa, ConjugationEngine.conjugate(kuru, tewa))
-    assertTrue(ConjugationEngine.evaluateAnswer(tewaItem, "日本へkitewaikenai").isCorrect)
-    assertTrue(ConjugationEngine.evaluateAnswer(tewaItem, "日本へkitehaikenai").isCorrect)
-    assertTrue(ConjugationEngine.evaluateAnswer(tewaItem, "nihon'ekitewaikenai").isCorrect)
-    assertFalse(ConjugationEngine.evaluateAnswer(tewaItem, "kitewaikenai").isCorrect)
+    assertTrue(ConjugationEngine.evaluateAnswer(tewaItem, "日本へ来てはいけない").isCorrect)
+    assertTrue(ConjugationEngine.evaluateAnswer(tewaItem, "にほんへきてはいけない").isCorrect)
+    assertFalse(ConjugationEngine.evaluateAnswer(tewaItem, "日本へkitewaikenai").isCorrect)
+    assertFalse(ConjugationEngine.evaluateAnswer(tewaItem, "きてはいけない").isCorrect)
   }
 
   @Test
@@ -128,12 +131,12 @@ class ConjugationEngineTest {
     assertEquals("便利な上に", conjugate("na_benri", "n2_ueni").kanjiForm)
     assertEquals("学生の限り", conjugate("n_gakusei", "n2_kagiri").kanjiForm)
 
-    // Romaji particle は -> わ tolerance on ずにはいられない in full sentence
     val handan = VocabularyCatalog.findById("v_handansuru")!! // 状況を___。
     val zuni = GrammarCatalog.findById("n2_zuniwairarenai")!!
     val zuniItem = DrillItem(handan, zuni, ConjugationEngine.conjugate(handan, zuni))
-    assertTrue(ConjugationEngine.evaluateAnswer(zuniItem, "状況をhandansezuniwairarenai").isCorrect)
-    assertTrue(ConjugationEngine.evaluateAnswer(zuniItem, "joukyouwohandansezunihairarenai").isCorrect)
+    assertTrue(ConjugationEngine.evaluateAnswer(zuniItem, "状況を判断せずにはいられない").isCorrect)
+    assertTrue(ConjugationEngine.evaluateAnswer(zuniItem, "じょうきょうをはんだんせずにはいられない").isCorrect)
+    assertFalse(ConjugationEngine.evaluateAnswer(zuniItem, "状況をhandansezuniwairarenai").isCorrect)
   }
 
   @Test
@@ -158,12 +161,12 @@ class ConjugationEngineTest {
     assertEquals("偏見だからといって", conjugate("n_henken", "n1_karatoitte").kanjiForm)
     assertEquals("妥協に際して", conjugate("n_dakyou", "n1_nisaishite").kanjiForm)
 
-    // Romaji evaluation in full sentence
     val tettei = VocabularyCatalog.findById("v_tetteisuru")!! // 安全対策を___。
     val beku = GrammarCatalog.findById("n1_beku")!!
     val bekuItem = DrillItem(tettei, beku, ConjugationEngine.conjugate(tettei, beku))
-    assertTrue(ConjugationEngine.evaluateAnswer(bekuItem, "安全対策をtetteisubeku").isCorrect)
-    assertTrue(ConjugationEngine.evaluateAnswer(bekuItem, "anzentaisakuwotetteisurubeku").isCorrect)
+    assertTrue(ConjugationEngine.evaluateAnswer(bekuItem, "安全対策を徹底すべく").isCorrect)
+    assertTrue(ConjugationEngine.evaluateAnswer(bekuItem, "あんぜんたいさくをてっていすべく").isCorrect)
+    assertFalse(ConjugationEngine.evaluateAnswer(bekuItem, "安全対策をtetteisubeku").isCorrect)
   }
 
   @Test
@@ -175,7 +178,6 @@ class ConjugationEngineTest {
         val result = ConjugationEngine.conjugate(word, form)
         assertTrue("Empty kanjiForm for ${word.id} + ${form.id}", result.kanjiForm.isNotBlank())
         assertTrue("Empty kanaForm for ${word.id} + ${form.id}", result.kanaForm.isNotBlank())
-        assertTrue("Empty romajiForm for ${word.id} + ${form.id}", result.romajiForm.isNotBlank())
       }
     }
   }

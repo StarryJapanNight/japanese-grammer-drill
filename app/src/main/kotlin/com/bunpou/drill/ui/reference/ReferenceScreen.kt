@@ -84,7 +84,6 @@ fun ReferenceScreen(
       val queryOk = q.isEmpty() ||
         word.kanji.lowercase().contains(q) ||
         word.reading.lowercase().contains(q) ||
-        word.romaji.lowercase().contains(q) ||
         word.english.lowercase().contains(q)
       levelOk && queryOk
     }

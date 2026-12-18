@@ -47,7 +47,6 @@ object ConjugationEngine {
 
     val kanjiVariants = (listOf(outputs.primaryKanji) + outputs.extraKanji).distinct()
     val kanaVariants = (listOf(outputs.primaryKana) + outputs.extraKana).distinct()
-    val romaji = RomajiConverter.hiraganaToRomaji(outputs.primaryKana)
 
     val hint = buildHint(outputs.primaryKana, word, form)
     val exKanji = if (word.sentenceTemplateKanji.contains("___")) {
@@ -65,68 +64,41 @@ object ConjugationEngine {
     } else {
       "${word.english} — ${form.englishMeaning}"
     }
-    val exRomaji = RomajiConverter.hiraganaToRomaji(exKana)
 
     return ConjugationResult(
       kanjiForm = outputs.primaryKanji,
       kanaForm = outputs.primaryKana,
-      romajiForm = romaji,
       acceptedKanjiVariants = kanjiVariants,
       acceptedKanaVariants = kanaVariants,
       stepByStepRule = outputs.stepRule,
       hint = hint,
       exampleSentenceKanji = exKanji,
       exampleSentenceKana = exKana,
-      exampleSentenceRomaji = exRomaji,
       exampleSentenceEnglish = exEnglish,
     )
   }
 
   fun evaluateAnswer(item: DrillItem, rawInput: String): AnswerEvaluation {
     val trimmed = rawInput.trim()
-    val convertedKana = if (RomajiConverter.containsLatinLetters(trimmed)) {
-      RomajiConverter.toHiragana(trimmed, commitTrailingN = true)
-    } else {
-      RomajiConverter.normalizeJapanese(trimmed)
-    }
-
-    val normalizedRaw = RomajiConverter.normalizeJapanese(trimmed)
-    val baseWordVariants = (
-      item.result.acceptedKanjiVariants.map { RomajiConverter.normalizeJapanese(it) } +
-        item.result.acceptedKanaVariants.map { RomajiConverter.normalizeJapanese(it) }
-      ).distinct()
-
+    val normalizedRaw = normalizeJapanese(trimmed)
     val wordVariants = (
-      baseWordVariants +
-        baseWordVariants.map {
-          it.replace("ては", "てわ")
-            .replace("では", "でわ")
-            .replace("には", "にわ")
-        }
+      item.result.acceptedKanjiVariants.map { normalizeJapanese(it) } +
+        item.result.acceptedKanaVariants.map { normalizeJapanese(it) }
       ).distinct()
 
     val kanjiTemplate = item.word.sentenceTemplateKanji
     val kanaTemplate = item.word.sentenceTemplateKana.ifBlank { kanjiTemplate }
 
     val acceptedSet = if (kanjiTemplate.contains("___")) {
-      val kanjiPrefix = RomajiConverter.normalizeJapanese(kanjiTemplate.substringBefore("___"))
-      val kanaPrefix = RomajiConverter.normalizeJapanese(kanaTemplate.substringBefore("___"))
-      val kanjiSuffix = RomajiConverter.normalizeJapanese(kanjiTemplate.substringAfter("___"))
-      val kanaSuffix = RomajiConverter.normalizeJapanese(kanaTemplate.substringAfter("___"))
+      val kanjiPrefix = normalizeJapanese(kanjiTemplate.substringBefore("___"))
+      val kanaPrefix = normalizeJapanese(kanaTemplate.substringBefore("___"))
+      val kanjiSuffix = normalizeJapanese(kanjiTemplate.substringAfter("___"))
+      val kanaSuffix = normalizeJapanese(kanaTemplate.substringAfter("___"))
 
-      val particleAltPrefixes = buildList {
-        add(kanjiPrefix)
-        add(kanaPrefix)
-        when {
-          kanaPrefix.endsWith("は") -> add(kanaPrefix.dropLast(1) + "わ")
-          kanaPrefix.endsWith("へ") -> add(kanaPrefix.dropLast(1) + "え")
-          kanaPrefix.endsWith("を") -> add(kanaPrefix.dropLast(1) + "お")
-        }
-      }.distinct()
-
+      val prefixes = listOf(kanjiPrefix, kanaPrefix).distinct()
       val suffixes = listOf(kanjiSuffix, kanaSuffix).distinct()
       buildSet {
-        for (prefix in particleAltPrefixes) {
+        for (prefix in prefixes) {
           for (variant in wordVariants) {
             for (suffix in suffixes) {
               add("$prefix$variant$suffix")
@@ -138,22 +110,32 @@ object ConjugationEngine {
       wordVariants.toSet()
     }
 
-    val isCorrect = normalizedRaw.isNotEmpty() &&
-      (normalizedRaw in acceptedSet || convertedKana in acceptedSet)
+    val isCorrect = normalizedRaw.isNotEmpty() && normalizedRaw in acceptedSet
 
     return AnswerEvaluation(
       isCorrect = isCorrect,
       userRawInput = rawInput,
-      userConvertedKana = convertedKana,
       expectedPrimary = item.result.exampleSentenceKanji,
       expectedKana = item.result.exampleSentenceKana,
-      expectedRomaji = item.result.exampleSentenceRomaji,
       ruleBreakdown = item.result.stepByStepRule,
       formExplanation = item.form.explanation,
       exampleSentenceKanji = item.result.exampleSentenceKanji,
       exampleSentenceKana = item.result.exampleSentenceKana,
       exampleSentenceEnglish = item.result.exampleSentenceEnglish,
     )
+  }
+
+  internal fun normalizeJapanese(input: String): String {
+    val sb = StringBuilder(input.length)
+    for (ch in input) {
+      when {
+        ch.isWhitespace() -> continue
+        ch in listOf('。', '、', '？', '！', '?', '!', '.', ',', '・', '「', '」', '~', '〜') -> continue
+        ch in '\u30A1'..'\u30F6' -> sb.append((ch.code - 0x60).toChar())
+        else -> sb.append(ch)
+      }
+    }
+    return sb.toString()
   }
 
   private fun buildHint(kana: String, word: VocabWord, form: GrammarForm): String {
@@ -178,7 +160,7 @@ object ConjugationEngine {
 
     if (word.wordType == WordType.IRREGULAR) {
       return if (word.reading.endsWith("くる")) {
-        val prefixK = word.kanji.dropLast(1)
+        val prefixK = word.kanji.dropLast(2)
         val prefixR = word.reading.dropLast(2)
         VerbStems(
           masuK = "${prefixK}来", masuR = "${prefixR}き",
@@ -240,7 +222,7 @@ object ConjugationEngine {
     val dictR = word.reading
     val isKuru = word.wordType == WordType.IRREGULAR && word.reading.endsWith("くる")
     val isSuru = word.wordType == WordType.IRREGULAR && !isKuru
-    val prefixK = if (isSuru) word.kanji.dropLast(2) else if (isKuru) word.kanji.dropLast(1) else ""
+    val prefixK = if (isSuru) word.kanji.dropLast(2) else if (isKuru) word.kanji.dropLast(2) else ""
     val prefixR = if (isSuru) word.reading.dropLast(2) else if (isKuru) word.reading.dropLast(2) else ""
 
     fun naiParts(): Pair<String, String> = when {

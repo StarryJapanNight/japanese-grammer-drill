@@ -355,7 +355,6 @@ private fun ActiveQuizContent(
       },
       supportingText = if (
         evaluation == null &&
-        uiState.liveKanaPreview.isBlank() &&
         uiState.settings.showFurigana &&
         uiState.settings.showKanji &&
         item.word.sentenceTemplateKanji != item.word.sentenceTemplateKana
@@ -375,21 +374,6 @@ private fun ActiveQuizContent(
         },
       ),
     )
-
-    if (uiState.liveKanaPreview.isNotBlank() && evaluation == null) {
-      Surface(
-        shape = RoundedCornerShape(8.dp),
-        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
-      ) {
-        Text(
-          text = "Kana preview: ${uiState.liveKanaPreview}",
-          modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-          style = MaterialTheme.typography.bodyMedium,
-          color = MaterialTheme.colorScheme.onPrimaryContainer,
-          fontWeight = FontWeight.Medium,
-        )
-      }
-    }
 
     // Hint box
     AnimatedVisibility(visible = uiState.showHint && evaluation == null) {
@@ -492,12 +476,7 @@ private fun EvaluationFeedbackCard(
 
       if (!evaluation.isCorrect && evaluation.userRawInput.isNotBlank()) {
         Text(
-          text = "Your answer: ${evaluation.userRawInput}" +
-            if (evaluation.userConvertedKana != evaluation.userRawInput && evaluation.userConvertedKana.isNotBlank()) {
-              " (${evaluation.userConvertedKana})"
-            } else {
-              ""
-            },
+          text = "Your answer: ${evaluation.userRawInput}",
           style = MaterialTheme.typography.bodyMedium,
           color = MaterialTheme.colorScheme.onSurface,
         )

@@ -7,7 +7,6 @@ import com.bunpou.drill.domain.ConjugationEngine
 import com.bunpou.drill.domain.DrillGenerator
 import com.bunpou.drill.domain.DrillItem
 import com.bunpou.drill.domain.DrillSettings
-import com.bunpou.drill.domain.RomajiConverter
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,7 +22,6 @@ data class QuizUiState(
   val items: List<DrillItem>,
   val currentIndex: Int = 0,
   val userInput: String = "",
-  val liveKanaPreview: String = "",
   val showHint: Boolean = false,
   val evaluation: AnswerEvaluation? = null,
   val sessionCorrectCount: Int = 0,
@@ -65,15 +63,14 @@ class QuizViewModel(
   fun onInputChanged(value: String) {
     _uiState.update { state ->
       if (state.evaluation != null) return@update state
-      val preview = computeLivePreview(state.settings, value)
-      state.copy(userInput = value, liveKanaPreview = preview)
+      state.copy(userInput = value)
     }
   }
 
   fun resetInputToPrefix() {
     _uiState.update { state ->
       if (state.evaluation != null) return@update state
-      state.copy(userInput = state.sentencePrefill, liveKanaPreview = "")
+      state.copy(userInput = state.sentencePrefill)
     }
   }
 
@@ -97,8 +94,7 @@ class QuizViewModel(
       } else {
         state.userInput
       }
-      val preview = computeLivePreview(updated, nextInput)
-      state.copy(settings = updated, userInput = nextInput, liveKanaPreview = preview)
+      state.copy(settings = updated, userInput = nextInput)
     }
   }
 
@@ -135,13 +131,12 @@ class QuizViewModel(
     _uiState.update { state ->
       val nextIdx = state.currentIndex + 1
       if (nextIdx >= state.items.size) {
-        state.copy(isFinished = true, evaluation = null, userInput = "", liveKanaPreview = "", showHint = false)
+        state.copy(isFinished = true, evaluation = null, userInput = "", showHint = false)
       } else {
         val nextPrefill = state.items[nextIdx].word.sentencePrefix(state.settings.showKanji)
         state.copy(
           currentIndex = nextIdx,
           userInput = nextPrefill,
-          liveKanaPreview = "",
           showHint = false,
           evaluation = null,
         )
@@ -164,11 +159,4 @@ class QuizViewModel(
   fun restartFullQuiz() {
     _uiState.value = createInitialState(_uiState.value.settings)
   }
-
-  private fun computeLivePreview(settings: DrillSettings, value: String): String =
-    if (settings.autoConvertRomaji && RomajiConverter.containsLatinLetters(value)) {
-      RomajiConverter.toHiragana(value, commitTrailingN = false)
-    } else {
-      ""
-    }
 }

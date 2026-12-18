@@ -90,14 +90,12 @@ data class VocabWord(
 data class ConjugationResult(
   val kanjiForm: String,
   val kanaForm: String,
-  val romajiForm: String,
   val acceptedKanjiVariants: List<String>,
   val acceptedKanaVariants: List<String>,
   val stepByStepRule: String,
   val hint: String,
   val exampleSentenceKanji: String,
   val exampleSentenceKana: String,
-  val exampleSentenceRomaji: String,
   val exampleSentenceEnglish: String,
 )
 
@@ -110,10 +108,8 @@ data class DrillItem(
 data class AnswerEvaluation(
   val isCorrect: Boolean,
   val userRawInput: String,
-  val userConvertedKana: String,
   val expectedPrimary: String,
   val expectedKana: String,
-  val expectedRomaji: String,
   val ruleBreakdown: String,
   val formExplanation: String,
   val exampleSentenceKanji: String,
@@ -128,7 +124,6 @@ data class DrillSettings(
   val questionCount: Int = 15,
   val showKanji: Boolean = true,
   val showFurigana: Boolean = true,
-  val autoConvertRomaji: Boolean = true,
   val showSentenceContext: Boolean = true,
   val weakSpotsOnly: Boolean = false,
 )
