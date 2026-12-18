@@ -16,6 +16,12 @@ An offline Android app (Kotlin + Jetpack Compose + Material 3) for drilling Japa
 
 ## Building
 
+### Offline Web App (PWA)
+
+A self-contained offline Progressive Web App version lives in `docs/` (`index.html`, `manifest.webmanifest`, `sw.js`, `css/`, `js/`, `icons/`). Serve `docs/` with any static web server (or enable GitHub Pages on `main` → `/docs`) to install and use offline on iOS, Android, and desktop.
+
+### Android App
+
 Open in Android Studio, or build from the command line with JDK 17:
 
 ```bash
