@@ -186,12 +186,10 @@ fun QuizScreen(
       onToggleDarkMode = { dark ->
         onThemeModeChange(if (dark) ThemeMode.DARK else ThemeMode.LIGHT)
       },
-      onUpdate = { showKanji, showFurigana, showRomaji, autoConvertRomaji ->
+      onUpdate = { showKanji, showFurigana ->
         viewModel.updateDisplayOptions(
           showKanji = showKanji,
           showFurigana = showFurigana,
-          showRomaji = showRomaji,
-          autoConvertRomaji = autoConvertRomaji,
         )
       },
       onDismiss = { showOptionsDialog = false },
@@ -280,13 +278,6 @@ private fun ActiveQuizContent(
               color = MaterialTheme.colorScheme.primary,
             )
           }
-          if (uiState.settings.showRomaji) {
-            Text(
-              text = item.word.romaji,
-              style = MaterialTheme.typography.bodyMedium,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-          }
           Spacer(Modifier.height(4.dp))
           Text(
             text = item.word.english,
@@ -343,7 +334,7 @@ private fun ActiveQuizContent(
             false
           }
         },
-      label = { Text("Complete sentence (Kanji, Kana, or Romaji)") },
+      label = { Text("Complete sentence") },
       placeholder = { Text("e.g. 朝ごはんをたべない") },
       suffix = if (item.word.sentenceTemplateKanji.endsWith("。") && !uiState.userInput.endsWith("。")) {
         { Text("。") }
@@ -532,13 +523,7 @@ private fun EvaluationFeedbackCard(
           )
           if (evaluation.expectedPrimary != evaluation.expectedKana) {
             Text(
-              text = "${evaluation.expectedKana}  •  ${evaluation.expectedRomaji}",
-              style = MaterialTheme.typography.bodyMedium,
-              color = MaterialTheme.colorScheme.primary,
-            )
-          } else {
-            Text(
-              text = evaluation.expectedRomaji,
+              text = evaluation.expectedKana,
               style = MaterialTheme.typography.bodyMedium,
               color = MaterialTheme.colorScheme.primary,
             )
@@ -705,18 +690,16 @@ private fun DisplayOptionsDialog(
   settings: DrillSettings,
   isDark: Boolean,
   onToggleDarkMode: (Boolean) -> Unit,
-  onUpdate: (Boolean, Boolean, Boolean, Boolean) -> Unit,
+  onUpdate: (Boolean, Boolean) -> Unit,
   onDismiss: () -> Unit,
 ) {
   var darkMode by remember { mutableStateOf(isDark) }
   var showKanji by remember { mutableStateOf(settings.showKanji) }
   var showFurigana by remember { mutableStateOf(settings.showFurigana) }
-  var showRomaji by remember { mutableStateOf(settings.showRomaji) }
-  var autoConvert by remember { mutableStateOf(settings.autoConvertRomaji) }
 
   AlertDialog(
     onDismissRequest = onDismiss,
-    title = { Text("Display & Input Options") },
+    title = { Text("Display Options") },
     text = {
       Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         OptionSwitchRow("Dark Mode", darkMode) {
@@ -725,13 +708,11 @@ private fun DisplayOptionsDialog(
         }
         OptionSwitchRow("Show Kanji", showKanji) { showKanji = it }
         OptionSwitchRow("Show Furigana / Kana", showFurigana) { showFurigana = it }
-        OptionSwitchRow("Show Romaji", showRomaji) { showRomaji = it }
-        OptionSwitchRow("Live Romaji → Kana Preview", autoConvert) { autoConvert = it }
       }
     },
     confirmButton = {
       TextButton(onClick = {
-        onUpdate(showKanji, showFurigana, showRomaji, autoConvert)
+        onUpdate(showKanji, showFurigana)
         onDismiss()
       }) {
         Text("Apply")

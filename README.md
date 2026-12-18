@@ -10,8 +10,8 @@ An offline Android app (Kotlin + Jetpack Compose + Material 3) for drilling Japa
   - **N3 (18 forms):** `〜ながら`, `〜たばかり`, `〜はずだ`, `〜べきだ`, `〜がちだ`, `〜ようだ`, `〜らしい`, `〜ずに`, `〜ても`, `〜わけにはいかない`, `〜わけがない`, `〜たとたん`, `〜ようとする`, `〜てある`, `〜のに`, `〜に違いない`, `〜てばかりいる`, `〜っぱなし`.
   - **N2 (18 forms):** `〜かねない`, `〜かねる`, `〜きれない`, `〜がたい`, `〜次第`, `〜つつある`, `〜ばかりだ`, `〜ざるを得ない`, `〜ずにはいられない`, `〜てたまらない`, `〜てならない`, `〜ものだ`, `〜ものか`, `〜くせに`, `〜どころか`, `〜恐れがある`, `〜上に`, `〜限り`.
   - **N1 (18 forms):** `〜まい`, `〜べく`, `〜べからず`, `〜そびれる`, `〜尽くす`, `〜が早いか`, `〜や否や`, `〜にあたって`, `〜に際して`, `〜ことなく`, `〜てやまない`, `〜たところで`, `〜ものの`, `〜からといって`, `〜に越したことはない`, `〜につけて`, `〜極まりない`, `〜とあれば`.
-- **In-Box Full-Sentence Typing Drill:** Pre-fills the sentence prefix inside the input box and grades the complete conjugated sentence in **Kanji, Hiragana/Katakana, or Romaji** (with live Romaji-to-Kana preview).
-- **Reference & Word Charts:** Searchable grammar explanations and 95-word conjugation sheets across all 5 JLPT levels.
+- **In-Box Full-Sentence Typing Drill:** Pre-fills the sentence prefix inside the input box and grades the complete conjugated sentence (accepting Japanese input as well as English-keyboard typing with live Kana preview, with no displayed romaji).
+- **Reference & Word Charts:** Searchable grammar explanations and 195-word conjugation sheets across all 5 JLPT levels.
 - **Progress Tracking & Dark Mode:** Local `SharedPreferences` accuracy/streak tracking, weak-spot drills, and a persistent Light/Dark mode toggle.
 
 ## Building

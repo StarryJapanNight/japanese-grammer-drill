@@ -128,7 +128,6 @@ data class DrillSettings(
   val questionCount: Int = 15,
   val showKanji: Boolean = true,
   val showFurigana: Boolean = true,
-  val showRomaji: Boolean = false,
   val autoConvertRomaji: Boolean = true,
   val showSentenceContext: Boolean = true,
   val weakSpotsOnly: Boolean = false,

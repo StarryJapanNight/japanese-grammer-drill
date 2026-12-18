@@ -84,16 +84,12 @@ class QuizViewModel(
   fun updateDisplayOptions(
     showKanji: Boolean = _uiState.value.settings.showKanji,
     showFurigana: Boolean = _uiState.value.settings.showFurigana,
-    showRomaji: Boolean = _uiState.value.settings.showRomaji,
-    autoConvertRomaji: Boolean = _uiState.value.settings.autoConvertRomaji,
   ) {
     _uiState.update { state ->
       val oldPrefill = state.sentencePrefill
       val updated = state.settings.copy(
         showKanji = showKanji,
         showFurigana = showFurigana,
-        showRomaji = showRomaji,
-        autoConvertRomaji = autoConvertRomaji,
       )
       val newPrefill = state.currentItem?.word?.sentencePrefix(updated.showKanji).orEmpty()
       val nextInput = if (state.evaluation == null && state.userInput == oldPrefill) {

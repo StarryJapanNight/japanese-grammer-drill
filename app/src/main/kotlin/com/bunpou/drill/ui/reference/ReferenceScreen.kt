@@ -120,7 +120,7 @@ fun ReferenceScreen(
         }
       },
       placeholder = {
-        Text(if (selectedTab == 0) "Search grammar, pattern, or meaning..." else "Search kanji, kana, romaji, or English...")
+        Text(if (selectedTab == 0) "Search grammar, pattern, or meaning..." else "Search kanji, kana, or English...")
       },
     )
 
@@ -207,7 +207,7 @@ fun ReferenceScreen(
                   fontWeight = FontWeight.Bold,
                 )
                 Text(
-                  text = "${word.romaji}  •  ${word.english}",
+                  text = word.english,
                   style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -308,7 +308,7 @@ private fun GrammarLessonDialog(
           form.examples.forEach { ex ->
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
               Text(text = ex.japanese, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-              Text(text = "${ex.reading} (${ex.romaji})", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+              Text(text = ex.reading, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
               Text(text = ex.english, style = MaterialTheme.typography.bodySmall)
             }
           }
@@ -386,13 +386,7 @@ private fun WordConjugationSheetDialog(
               )
               if (result.kanjiForm != result.kanaForm) {
                 Text(
-                  text = "${result.kanaForm} (${result.romajiForm})",
-                  style = MaterialTheme.typography.bodySmall,
-                  color = MaterialTheme.colorScheme.primary,
-                )
-              } else {
-                Text(
-                  text = result.romajiForm,
+                  text = result.kanaForm,
                   style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.primary,
                 )

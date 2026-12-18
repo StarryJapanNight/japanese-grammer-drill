@@ -106,7 +106,7 @@ fun HomeScreen(
           )
         }
         Text(
-          text = "Type answers in Kanji, Kana, or Romaji across ${GrammarCatalog.allForms.size} grammar forms and get instant rule-by-rule explanations.",
+          text = "Type answers across ${GrammarCatalog.allForms.size} grammar forms and get instant rule-by-rule explanations.",
           style = MaterialTheme.typography.bodyMedium,
           color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
         )
@@ -366,12 +366,6 @@ fun HomeScreen(
         }
         HomeSwitchRow("Show Furigana (Kana)", settings.showFurigana) {
           onSettingsChanged(settings.copy(showFurigana = it))
-        }
-        HomeSwitchRow("Show Romaji Prompt", settings.showRomaji) {
-          onSettingsChanged(settings.copy(showRomaji = it))
-        }
-        HomeSwitchRow("Live Romaji → Kana Preview", settings.autoConvertRomaji) {
-          onSettingsChanged(settings.copy(autoConvertRomaji = it))
         }
       }
     }

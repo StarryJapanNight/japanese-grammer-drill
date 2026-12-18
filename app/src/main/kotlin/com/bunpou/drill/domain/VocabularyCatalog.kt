@@ -495,6 +495,507 @@ object VocabularyCatalog {
       english = "prejudice / bias", jlptLevel = JlptLevel.N1, wordType = WordType.NOUN,
       sentenceTemplateKanji = "それは古い___。", sentenceTemplateKana = "それはふるい___。", sentenceEnglish = "that old prejudice",
     ),
+    // ===== EXTRA 100 JLPT VOCABULARY (FROM SPREADSHEET: N5 / N4 / N3) =====
+    VocabWord(
+      id = "v_miseru", kanji = "見せる", reading = "みせる", romaji = "miseru",
+      english = "to show", jlptLevel = JlptLevel.N5, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "友達に写真を___。", sentenceTemplateKana = "ともだちにしゃしんを___。", sentenceEnglish = "a photo to a friend",
+    ),
+    VocabWord(
+      id = "v_shimeru", kanji = "閉める", reading = "しめる", romaji = "shimeru",
+      english = "to close", jlptLevel = JlptLevel.N5, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "部屋の窓を___。", sentenceTemplateKana = "へやのまどを___。", sentenceEnglish = "the room window",
+    ),
+    VocabWord(
+      id = "v_kotaeru", kanji = "答える", reading = "こたえる", romaji = "kotaeru",
+      english = "to answer", jlptLevel = JlptLevel.N5, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "先生の質問に___。", sentenceTemplateKana = "せんせいのしつもんに___。", sentenceEnglish = "the teacher's question",
+    ),
+    VocabWord(
+      id = "v_ireru", kanji = "入れる", reading = "いれる", romaji = "ireru",
+      english = "to put in / insert", jlptLevel = JlptLevel.N5, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "かばんに本を___。", sentenceTemplateKana = "かばんにほんを___。", sentenceEnglish = "a book into the bag",
+    ),
+    VocabWord(
+      id = "v_kariru", kanji = "借りる", reading = "かりる", romaji = "kariru",
+      english = "to borrow", jlptLevel = JlptLevel.N5, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "図書館で本を___。", sentenceTemplateKana = "としょかんでほんを___。", sentenceEnglish = "a book at the library",
+    ),
+    VocabWord(
+      id = "v_atsumeru", kanji = "集める", reading = "あつめる", romaji = "atsumeru",
+      english = "to collect / gather", jlptLevel = JlptLevel.N4, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "古い切手を___。", sentenceTemplateKana = "ふるいきってを___。", sentenceEnglish = "old stamps",
+    ),
+    VocabWord(
+      id = "v_ukeru", kanji = "受ける", reading = "うける", romaji = "ukeru",
+      english = "to take (an exam) / receive", jlptLevel = JlptLevel.N4, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "来月試験を___。", sentenceTemplateKana = "らいげつしけんを___。", sentenceEnglish = "an exam next month",
+    ),
+    VocabWord(
+      id = "v_kangaeru", kanji = "考える", reading = "かんがえる", romaji = "kangaeru",
+      english = "to think / consider", jlptLevel = JlptLevel.N4, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "将来のことを___。", sentenceTemplateKana = "しょうらいのことを___。", sentenceEnglish = "about the future",
+    ),
+    VocabWord(
+      id = "v_kimeru", kanji = "決める", reading = "きめる", romaji = "kimeru",
+      english = "to decide", jlptLevel = JlptLevel.N4, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "旅行の日を___。", sentenceTemplateKana = "りょこうのひを___。", sentenceEnglish = "the trip date",
+    ),
+    VocabWord(
+      id = "v_kuraberu", kanji = "比べる", reading = "くらべる", romaji = "kuraberu",
+      english = "to compare", jlptLevel = JlptLevel.N4, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "二つの値段を___。", sentenceTemplateKana = "ふたつのねだんを___。", sentenceEnglish = "the two prices",
+    ),
+    VocabWord(
+      id = "v_suteru", kanji = "捨てる", reading = "すてる", romaji = "suteru",
+      english = "to throw away", jlptLevel = JlptLevel.N4, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "古い雑誌を___。", sentenceTemplateKana = "ふるいざっしを___。", sentenceEnglish = "old magazines",
+    ),
+    VocabWord(
+      id = "v_sodateru", kanji = "育てる", reading = "そだてる", romaji = "sodateru",
+      english = "to raise / grow", jlptLevel = JlptLevel.N4, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "庭で花を___。", sentenceTemplateKana = "にわではなを___。", sentenceEnglish = "flowers in the garden",
+    ),
+    VocabWord(
+      id = "v_tsutaeru", kanji = "伝える", reading = "つたえる", romaji = "tsutaeru",
+      english = "to convey / report", jlptLevel = JlptLevel.N4, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "みんなに予定を___。", sentenceTemplateKana = "みんなによていを___。", sentenceEnglish = "the schedule to everyone",
+    ),
+    VocabWord(
+      id = "v_todokeru", kanji = "届ける", reading = "とどける", romaji = "todokeru",
+      english = "to deliver", jlptLevel = JlptLevel.N4, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "友達に荷物を___。", sentenceTemplateKana = "ともだちににもつを___。", sentenceEnglish = "a package to a friend",
+    ),
+    VocabWord(
+      id = "v_mitsukeru", kanji = "見つける", reading = "みつける", romaji = "mitsukeru",
+      english = "to find", jlptLevel = JlptLevel.N4, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "いい店を___。", sentenceTemplateKana = "いいみせを___。", sentenceEnglish = "a good shop",
+    ),
+    VocabWord(
+      id = "v_azukeru", kanji = "預ける", reading = "あずける", romaji = "azukeru",
+      english = "to entrust / deposit", jlptLevel = JlptLevel.N3, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "駅に荷物を___。", sentenceTemplateKana = "えきににもつを___。", sentenceEnglish = "luggage at the station",
+    ),
+    VocabWord(
+      id = "v_ataeru", kanji = "与える", reading = "あたえる", romaji = "ataeru",
+      english = "to give / award", jlptLevel = JlptLevel.N3, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "犬に食べ物を___。", sentenceTemplateKana = "いぬにたべものを___。", sentenceEnglish = "food to the dog",
+    ),
+    VocabWord(
+      id = "v_kanjiru", kanji = "感じる", reading = "かんじる", romaji = "kanjiru",
+      english = "to feel / sense", jlptLevel = JlptLevel.N3, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "春の風を___。", sentenceTemplateKana = "はるのかぜを___。", sentenceEnglish = "the spring breeze",
+    ),
+    VocabWord(
+      id = "v_semeru", kanji = "責める", reading = "せめる", romaji = "semeru",
+      english = "to blame / criticize", jlptLevel = JlptLevel.N3, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "他人の失敗を___。", sentenceTemplateKana = "たにんのしっぱいを___。", sentenceEnglish = "someone else's mistake",
+    ),
+    VocabWord(
+      id = "v_sonaeru", kanji = "備える", reading = "そなえる", romaji = "sonaeru",
+      english = "to prepare / equip", jlptLevel = JlptLevel.N3, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "将来の災害に___。", sentenceTemplateKana = "しょうらいのさいがいに___。", sentenceEnglish = "for a future disaster",
+    ),
+    VocabWord(
+      id = "v_soroeru", kanji = "揃える", reading = "そろえる", romaji = "soroeru",
+      english = "to arrange / prepare", jlptLevel = JlptLevel.N3, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "必要な書類を___。", sentenceTemplateKana = "ひつようなしょるいを___。", sentenceEnglish = "the necessary documents",
+    ),
+    VocabWord(
+      id = "v_kazoeru", kanji = "数える", reading = "かぞえる", romaji = "kazoeru",
+      english = "to count", jlptLevel = JlptLevel.N3, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "参加者の数を___。", sentenceTemplateKana = "さんかしゃのかずを___。", sentenceEnglish = "the number of participants",
+    ),
+    VocabWord(
+      id = "v_wakeru", kanji = "分ける", reading = "わける", romaji = "wakeru",
+      english = "to divide / share", jlptLevel = JlptLevel.N3, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "お菓子をみんなで___。", sentenceTemplateKana = "おかしをみんなで___。", sentenceEnglish = "sweets with everyone",
+    ),
+    VocabWord(
+      id = "v_noberu", kanji = "述べる", reading = "のべる", romaji = "noberu",
+      english = "to state / express", jlptLevel = JlptLevel.N3, wordType = WordType.ICHIDAN,
+      sentenceTemplateKanji = "自分の意見を___。", sentenceTemplateKana = "じぶんのいけんを___。", sentenceEnglish = "one's own opinion",
+    ),
+    VocabWord(
+      id = "v_arau", kanji = "洗う", reading = "あらう", romaji = "arau",
+      english = "to wash", jlptLevel = JlptLevel.N5, wordType = WordType.GODAN, godanEnding = GodanEnding.U,
+      sentenceTemplateKanji = "食事の前に手を___。", sentenceTemplateKana = "しょくじのまえにてを___。", sentenceEnglish = "hands before eating",
+    ),
+    VocabWord(
+      id = "v_utau", kanji = "歌う", reading = "うたう", romaji = "utau",
+      english = "to sing", jlptLevel = JlptLevel.N5, wordType = WordType.GODAN, godanEnding = GodanEnding.U,
+      sentenceTemplateKanji = "みんなで歌を___。", sentenceTemplateKana = "みんなでうたを___。", sentenceEnglish = "a song together",
+    ),
+    VocabWord(
+      id = "v_narau", kanji = "習う", reading = "ならう", romaji = "narau",
+      english = "to learn", jlptLevel = JlptLevel.N5, wordType = WordType.GODAN, godanEnding = GodanEnding.U,
+      sentenceTemplateKanji = "先生に書道を___。", sentenceTemplateKana = "せんせいにしょどうを___。", sentenceEnglish = "calligraphy from a teacher",
+    ),
+    VocabWord(
+      id = "v_tetsudau", kanji = "手伝う", reading = "てつだう", romaji = "tetsudau",
+      english = "to help / assist", jlptLevel = JlptLevel.N4, wordType = WordType.GODAN, godanEnding = GodanEnding.U,
+      sentenceTemplateKanji = "母の料理を___。", sentenceTemplateKana = "ははのりょうりを___。", sentenceEnglish = "mom's cooking",
+    ),
+    VocabWord(
+      id = "v_atsukau", kanji = "扱う", reading = "あつかう", romaji = "atsukau",
+      english = "to handle / deal with", jlptLevel = JlptLevel.N3, wordType = WordType.GODAN, godanEnding = GodanEnding.U,
+      sentenceTemplateKanji = "道具を丁寧に___。", sentenceTemplateKana = "どうぐをていねいに___。", sentenceEnglish = "tools carefully",
+    ),
+    VocabWord(
+      id = "v_hataraku", kanji = "働く", reading = "はたらく", romaji = "hataraku",
+      english = "to work", jlptLevel = JlptLevel.N5, wordType = WordType.GODAN, godanEnding = GodanEnding.KU,
+      sentenceTemplateKanji = "駅前の会社で___。", sentenceTemplateKana = "えきまえのかいしゃで___。", sentenceEnglish = "at a company by the station",
+    ),
+    VocabWord(
+      id = "v_migaku", kanji = "磨く", reading = "みがく", romaji = "migaku",
+      english = "to brush / polish", jlptLevel = JlptLevel.N5, wordType = WordType.GODAN, godanEnding = GodanEnding.KU,
+      sentenceTemplateKanji = "朝ごはんの後に歯を___。", sentenceTemplateKana = "あさごはんのあとにはを___。", sentenceEnglish = "teeth after breakfast",
+    ),
+    VocabWord(
+      id = "v_yaku", kanji = "焼く", reading = "やく", romaji = "yaku",
+      english = "to bake / grill", jlptLevel = JlptLevel.N4, wordType = WordType.GODAN, godanEnding = GodanEnding.KU,
+      sentenceTemplateKanji = "台所で魚を___。", sentenceTemplateKana = "だいどころでさかなを___。", sentenceEnglish = "fish in the kitchen",
+    ),
+    VocabWord(
+      id = "v_egaku", kanji = "描く", reading = "えがく", romaji = "egaku",
+      english = "to draw / paint", jlptLevel = JlptLevel.N3, wordType = WordType.GODAN, godanEnding = GodanEnding.KU,
+      sentenceTemplateKanji = "きれいな風景を___。", sentenceTemplateKana = "きれいなふうけいを___。", sentenceEnglish = "a pretty landscape",
+    ),
+    VocabWord(
+      id = "v_fuku", kanji = "拭く", reading = "ふく", romaji = "fuku",
+      english = "to wipe / dry", jlptLevel = JlptLevel.N3, wordType = WordType.GODAN, godanEnding = GodanEnding.KU,
+      sentenceTemplateKanji = "汚れた机を___。", sentenceTemplateKana = "よごれたつくえを___。", sentenceEnglish = "the dirty desk",
+    ),
+    VocabWord(
+      id = "v_nugu", kanji = "脱ぐ", reading = "ぬぐ", romaji = "nugu",
+      english = "to take off (shoes/clothes)", jlptLevel = JlptLevel.N5, wordType = WordType.GODAN, godanEnding = GodanEnding.GU,
+      sentenceTemplateKanji = "玄関で靴を___。", sentenceTemplateKana = "げんかんでくつを___。", sentenceEnglish = "shoes at the entrance",
+    ),
+    VocabWord(
+      id = "v_sawagu", kanji = "騒ぐ", reading = "さわぐ", romaji = "sawagu",
+      english = "to make noise / clamor", jlptLevel = JlptLevel.N4, wordType = WordType.GODAN, godanEnding = GodanEnding.GU,
+      sentenceTemplateKanji = "図書館の中で___。", sentenceTemplateKana = "としょかんのなかで___。", sentenceEnglish = "inside the library",
+    ),
+    VocabWord(
+      id = "v_fusegu", kanji = "防ぐ", reading = "ふせぐ", romaji = "fusegu",
+      english = "to prevent / defend against", jlptLevel = JlptLevel.N3, wordType = WordType.GODAN, godanEnding = GodanEnding.GU,
+      sentenceTemplateKanji = "病気を___。", sentenceTemplateKana = "びょうきを___。", sentenceEnglish = "illness",
+    ),
+    VocabWord(
+      id = "v_kasu", kanji = "貸す", reading = "かす", romaji = "kasu",
+      english = "to lend", jlptLevel = JlptLevel.N5, wordType = WordType.GODAN, godanEnding = GodanEnding.SU,
+      sentenceTemplateKanji = "友達に辞書を___。", sentenceTemplateKana = "ともだちにじしょを___。", sentenceEnglish = "a dictionary to a friend",
+    ),
+    VocabWord(
+      id = "v_kaesu", kanji = "返す", reading = "かえす", romaji = "kaesu",
+      english = "to return (something)", jlptLevel = JlptLevel.N5, wordType = WordType.GODAN, godanEnding = GodanEnding.SU,
+      sentenceTemplateKanji = "借りた本を___。", sentenceTemplateKana = "かりたほんを___。", sentenceEnglish = "a borrowed book",
+    ),
+    VocabWord(
+      id = "v_naosu", kanji = "直す", reading = "なおす", romaji = "naosu",
+      english = "to fix / correct", jlptLevel = JlptLevel.N4, wordType = WordType.GODAN, godanEnding = GodanEnding.SU,
+      sentenceTemplateKanji = "間違えた文を___。", sentenceTemplateKana = "まちがえたぶんを___。", sentenceEnglish = "a mistaken sentence",
+    ),
+    VocabWord(
+      id = "v_kowasu", kanji = "壊す", reading = "こわす", romaji = "kowasu",
+      english = "to break (transitive)", jlptLevel = JlptLevel.N4, wordType = WordType.GODAN, godanEnding = GodanEnding.SU,
+      sentenceTemplateKanji = "大切なお皿を___。", sentenceTemplateKana = "たいせつなおさらを___。", sentenceEnglish = "an important plate",
+    ),
+    VocabWord(
+      id = "v_kakusu", kanji = "隠す", reading = "かくす", romaji = "kakusu",
+      english = "to hide / conceal", jlptLevel = JlptLevel.N3, wordType = WordType.GODAN, godanEnding = GodanEnding.SU,
+      sentenceTemplateKanji = "本当の理由を___。", sentenceTemplateKana = "ほんとうのりゆうを___。", sentenceEnglish = "the real reason",
+    ),
+    VocabWord(
+      id = "v_tatsu", kanji = "立つ", reading = "たつ", romaji = "tatsu",
+      english = "to stand", jlptLevel = JlptLevel.N5, wordType = WordType.GODAN, godanEnding = GodanEnding.TSU,
+      sentenceTemplateKanji = "駅の前に___。", sentenceTemplateKana = "えきのまえに___。", sentenceEnglish = "in front of the station",
+    ),
+    VocabWord(
+      id = "v_utsu", kanji = "打つ", reading = "うつ", romaji = "utsu",
+      english = "to hit / strike", jlptLevel = JlptLevel.N4, wordType = WordType.GODAN, godanEnding = GodanEnding.TSU,
+      sentenceTemplateKanji = "球を強く___。", sentenceTemplateKana = "たまをつよく___。", sentenceEnglish = "the ball hard",
+    ),
+    VocabWord(
+      id = "v_sodatsu", kanji = "育つ", reading = "そだつ", romaji = "sodatsu",
+      english = "to grow up", jlptLevel = JlptLevel.N3, wordType = WordType.GODAN, godanEnding = GodanEnding.TSU,
+      sentenceTemplateKanji = "子供が元気よく___。", sentenceTemplateKana = "こどもがげんきよく___。", sentenceEnglish = "healthily (child)",
+    ),
+    VocabWord(
+      id = "v_yobu", kanji = "呼ぶ", reading = "よぶ", romaji = "yobu",
+      english = "to call / invite", jlptLevel = JlptLevel.N5, wordType = WordType.GODAN, godanEnding = GodanEnding.BU,
+      sentenceTemplateKanji = "友達を家に___。", sentenceTemplateKana = "ともだちをいえに___。", sentenceEnglish = "friends home",
+    ),
+    VocabWord(
+      id = "v_hakobu", kanji = "運ぶ", reading = "はこぶ", romaji = "hakobu",
+      english = "to carry / transport", jlptLevel = JlptLevel.N4, wordType = WordType.GODAN, godanEnding = GodanEnding.BU,
+      sentenceTemplateKanji = "重い荷物を___。", sentenceTemplateKana = "おもいにもつを___。", sentenceEnglish = "heavy luggage",
+    ),
+    VocabWord(
+      id = "v_manabu", kanji = "学ぶ", reading = "まなぶ", romaji = "manabu",
+      english = "to study / learn", jlptLevel = JlptLevel.N3, wordType = WordType.GODAN, godanEnding = GodanEnding.BU,
+      sentenceTemplateKanji = "日本の歴史を___。", sentenceTemplateKana = "にほんのれきしを___。", sentenceEnglish = "Japanese history",
+    ),
+    VocabWord(
+      id = "v_sumu", kanji = "住む", reading = "すむ", romaji = "sumu",
+      english = "to live / reside", jlptLevel = JlptLevel.N5, wordType = WordType.GODAN, godanEnding = GodanEnding.MU,
+      sentenceTemplateKanji = "静かな町に___。", sentenceTemplateKana = "しずかなまちに___。", sentenceEnglish = "in a quiet town",
+    ),
+    VocabWord(
+      id = "v_tanoshimu", kanji = "楽しむ", reading = "たのしむ", romaji = "tanoshimu",
+      english = "to enjoy", jlptLevel = JlptLevel.N4, wordType = WordType.GODAN, godanEnding = GodanEnding.MU,
+      sentenceTemplateKanji = "週末の旅行を___。", sentenceTemplateKana = "しゅうまつのりょこうを___。", sentenceEnglish = "the weekend trip",
+    ),
+    VocabWord(
+      id = "v_konomu", kanji = "好む", reading = "このむ", romaji = "konomu",
+      english = "to like / prefer", jlptLevel = JlptLevel.N3, wordType = WordType.GODAN, godanEnding = GodanEnding.MU,
+      sentenceTemplateKanji = "静かな場所を___。", sentenceTemplateKana = "しずかなばしょを___。", sentenceEnglish = "quiet places",
+    ),
+    VocabWord(
+      id = "v_suwaru", kanji = "座る", reading = "すわる", romaji = "suwaru",
+      english = "to sit", jlptLevel = JlptLevel.N5, wordType = WordType.GODAN, godanEnding = GodanEnding.RU,
+      sentenceTemplateKanji = "前の席に___。", sentenceTemplateKana = "まえのせきに___。", sentenceEnglish = "in a front seat",
+    ),
+    VocabWord(
+      id = "v_okuru", kanji = "送る", reading = "おくる", romaji = "okuru",
+      english = "to send", jlptLevel = JlptLevel.N5, wordType = WordType.GODAN, godanEnding = GodanEnding.RU,
+      sentenceTemplateKanji = "家族に手紙を___。", sentenceTemplateKana = "かぞくにてがみを___。", sentenceEnglish = "a letter to family",
+    ),
+    VocabWord(
+      id = "v_odoru", kanji = "踊る", reading = "おどる", romaji = "odoru",
+      english = "to dance", jlptLevel = JlptLevel.N4, wordType = WordType.GODAN, godanEnding = GodanEnding.RU,
+      sentenceTemplateKanji = "お祭りで楽しく___。", sentenceTemplateKana = "おまつりでたのしく___。", sentenceEnglish = "happily at the festival",
+    ),
+    VocabWord(
+      id = "v_inoru", kanji = "祈る", reading = "いのる", romaji = "inoru",
+      english = "to pray / wish", jlptLevel = JlptLevel.N4, wordType = WordType.GODAN, godanEnding = GodanEnding.RU,
+      sentenceTemplateKanji = "家族の健康を___。", sentenceTemplateKana = "かぞくのけんこうを___。", sentenceEnglish = "for family's health",
+    ),
+    VocabWord(
+      id = "v_kataru", kanji = "語る", reading = "かたる", romaji = "kataru",
+      english = "to talk / tell", jlptLevel = JlptLevel.N3, wordType = WordType.GODAN, godanEnding = GodanEnding.RU,
+      sentenceTemplateKanji = "将来の夢を___。", sentenceTemplateKana = "しょうらいのゆめを___。", sentenceEnglish = "about future dreams",
+    ),
+    VocabWord(
+      id = "v_soujisuru", kanji = "掃除する", reading = "そうじする", romaji = "soujisuru",
+      english = "to clean", jlptLevel = JlptLevel.N5, wordType = WordType.IRREGULAR,
+      sentenceTemplateKanji = "毎週部屋を___。", sentenceTemplateKana = "まいしゅうへやを___。", sentenceEnglish = "the room every week",
+    ),
+    VocabWord(
+      id = "v_ryourisuru", kanji = "料理する", reading = "りょうりする", romaji = "ryourisuru",
+      english = "to cook", jlptLevel = JlptLevel.N5, wordType = WordType.IRREGULAR,
+      sentenceTemplateKanji = "台所で野菜を___。", sentenceTemplateKana = "だいどころでやさいを___。", sentenceEnglish = "vegetables in the kitchen",
+    ),
+    VocabWord(
+      id = "v_ryokousuru", kanji = "旅行する", reading = "りょこうする", romaji = "ryokousuru",
+      english = "to travel", jlptLevel = JlptLevel.N5, wordType = WordType.IRREGULAR,
+      sentenceTemplateKanji = "夏休みに外国へ___。", sentenceTemplateKana = "なつやすみにがいこくへ___。", sentenceEnglish = "abroad in summer",
+    ),
+    VocabWord(
+      id = "v_renshuusuru", kanji = "練習する", reading = "れんしゅうする", romaji = "renshuusuru",
+      english = "to practice", jlptLevel = JlptLevel.N5, wordType = WordType.IRREGULAR,
+      sentenceTemplateKanji = "毎日漢字を___。", sentenceTemplateKana = "まいにちかんじを___。", sentenceEnglish = "kanji every day",
+    ),
+    VocabWord(
+      id = "v_untensuru", kanji = "運転する", reading = "うんてんする", romaji = "untensuru",
+      english = "to drive", jlptLevel = JlptLevel.N4, wordType = WordType.IRREGULAR,
+      sentenceTemplateKanji = "新しい車を___。", sentenceTemplateKana = "あたらしいくるまを___。", sentenceEnglish = "a new car",
+    ),
+    VocabWord(
+      id = "v_yoyakusuru", kanji = "予約する", reading = "よやくする", romaji = "yoyakusuru",
+      english = "to reserve / book", jlptLevel = JlptLevel.N4, wordType = WordType.IRREGULAR,
+      sentenceTemplateKanji = "駅前の旅館を___。", sentenceTemplateKana = "えきまえのりょかんを___。", sentenceEnglish = "an inn near the station",
+    ),
+    VocabWord(
+      id = "v_setsumeisuru", kanji = "説明する", reading = "せつめいする", romaji = "setsumeisuru",
+      english = "to explain", jlptLevel = JlptLevel.N4, wordType = WordType.IRREGULAR,
+      sentenceTemplateKanji = "新しい規則を___。", sentenceTemplateKana = "あたらしいきそくを___。", sentenceEnglish = "the new rule",
+    ),
+    VocabWord(
+      id = "v_soudansuru", kanji = "相談する", reading = "そうだんする", romaji = "soudansuru",
+      english = "to consult / discuss", jlptLevel = JlptLevel.N4, wordType = WordType.IRREGULAR,
+      sentenceTemplateKanji = "先生に進路を___。", sentenceTemplateKana = "せんせいにしんろを___。", sentenceEnglish = "future plans with a teacher",
+    ),
+    VocabWord(
+      id = "v_sotsugyousuru", kanji = "卒業する", reading = "そつぎょうする", romaji = "sotsugyousuru",
+      english = "to graduate", jlptLevel = JlptLevel.N4, wordType = WordType.IRREGULAR,
+      sentenceTemplateKanji = "来年の春に大学を___。", sentenceTemplateKana = "らいねんのはるにだいがくを___。", sentenceEnglish = "from university next spring",
+    ),
+    VocabWord(
+      id = "v_kakuninsuru", kanji = "確認する", reading = "かくにんする", romaji = "kakuninsuru",
+      english = "to confirm / check", jlptLevel = JlptLevel.N3, wordType = WordType.IRREGULAR,
+      sentenceTemplateKanji = "出発の時間を___。", sentenceTemplateKana = "しゅっぱつのじかんを___。", sentenceEnglish = "departure time",
+    ),
+    VocabWord(
+      id = "v_hakkensuru", kanji = "発見する", reading = "はっけんする", romaji = "hakkensuru",
+      english = "to discover", jlptLevel = JlptLevel.N3, wordType = WordType.IRREGULAR,
+      sentenceTemplateKanji = "新しい星を___。", sentenceTemplateKana = "あたらしいほしを___。", sentenceEnglish = "a new star",
+    ),
+    VocabWord(
+      id = "v_sankasuru", kanji = "参加する", reading = "さんかする", romaji = "sankasuru",
+      english = "to participate", jlptLevel = JlptLevel.N3, wordType = WordType.IRREGULAR,
+      sentenceTemplateKanji = "地域の大会に___。", sentenceTemplateKana = "ちいきのたいかいに___。", sentenceEnglish = "in the local tournament",
+    ),
+    VocabWord(
+      id = "v_ouensuru", kanji = "応援する", reading = "おうえんする", romaji = "ouensuru",
+      english = "to cheer / support", jlptLevel = JlptLevel.N3, wordType = WordType.IRREGULAR,
+      sentenceTemplateKanji = "友達の試合を___。", sentenceTemplateKana = "ともだちのしあいを___。", sentenceEnglish = "a friend's match",
+    ),
+    VocabWord(
+      id = "v_kaiketsusuru", kanji = "解決する", reading = "かいけつする", romaji = "kaiketsusuru",
+      english = "to solve / resolve", jlptLevel = JlptLevel.N3, wordType = WordType.IRREGULAR,
+      sentenceTemplateKanji = "難しい問題を___。", sentenceTemplateKana = "むずかしいもんだいを___。", sentenceEnglish = "a difficult problem",
+    ),
+    VocabWord(
+      id = "a_tanoshii", kanji = "楽しい", reading = "たのしい", romaji = "tanoshii",
+      english = "enjoyable / fun", jlptLevel = JlptLevel.N5, wordType = WordType.I_ADJECTIVE,
+      sentenceTemplateKanji = "日本の授業は___。", sentenceTemplateKana = "にほんのじゅぎょうは___。", sentenceEnglish = "Japanese class",
+    ),
+    VocabWord(
+      id = "a_omoshiroi", kanji = "面白い", reading = "おもしろい", romaji = "omoshiroi",
+      english = "interesting / funny", jlptLevel = JlptLevel.N5, wordType = WordType.I_ADJECTIVE,
+      sentenceTemplateKanji = "昨日の映画は___。", sentenceTemplateKana = "きのうのえいがは___。", sentenceEnglish = "yesterday's movie",
+    ),
+    VocabWord(
+      id = "a_yasashii", kanji = "優しい", reading = "やさしい", romaji = "yasashii",
+      english = "kind / gentle", jlptLevel = JlptLevel.N5, wordType = WordType.I_ADJECTIVE,
+      sentenceTemplateKanji = "新しい先生は___。", sentenceTemplateKana = "あたらしいせんせいは___。", sentenceEnglish = "the new teacher",
+    ),
+    VocabWord(
+      id = "a_hiroi", kanji = "広い", reading = "ひろい", romaji = "hiroi",
+      english = "wide / spacious", jlptLevel = JlptLevel.N5, wordType = WordType.I_ADJECTIVE,
+      sentenceTemplateKanji = "この公園は___。", sentenceTemplateKana = "このこうえんは___。", sentenceEnglish = "this park",
+    ),
+    VocabWord(
+      id = "a_utsukushii", kanji = "美しい", reading = "うつくしい", romaji = "utsukushii",
+      english = "beautiful", jlptLevel = JlptLevel.N4, wordType = WordType.I_ADJECTIVE,
+      sentenceTemplateKanji = "山の景色は___。", sentenceTemplateKana = "やまのけしきは___。", sentenceEnglish = "the mountain scenery",
+    ),
+    VocabWord(
+      id = "a_ureshii", kanji = "嬉しい", reading = "うれしい", romaji = "ureshii",
+      english = "happy / glad", jlptLevel = JlptLevel.N4, wordType = WordType.I_ADJECTIVE,
+      sentenceTemplateKanji = "合格の知らせは___。", sentenceTemplateKana = "ごうかくのしらせは___。", sentenceEnglish = "news of passing",
+    ),
+    VocabWord(
+      id = "a_kanashii", kanji = "悲しい", reading = "かなしい", romaji = "kanashii",
+      english = "sad", jlptLevel = JlptLevel.N4, wordType = WordType.I_ADJECTIVE,
+      sentenceTemplateKanji = "別れの話は___。", sentenceTemplateKana = "わかれのはなしは___。", sentenceEnglish = "the farewell story",
+    ),
+    VocabWord(
+      id = "a_tadashii", kanji = "正しい", reading = "ただしい", romaji = "tadashii",
+      english = "correct / right", jlptLevel = JlptLevel.N4, wordType = WordType.I_ADJECTIVE,
+      sentenceTemplateKanji = "彼の意見は___。", sentenceTemplateKana = "かれのいけんは___。", sentenceEnglish = "his opinion",
+    ),
+    VocabWord(
+      id = "a_nemui", kanji = "眠い", reading = "ねむい", romaji = "nemui",
+      english = "sleepy", jlptLevel = JlptLevel.N4, wordType = WordType.I_ADJECTIVE,
+      sentenceTemplateKanji = "今日はとても___。", sentenceTemplateKana = "きょうはとても___。", sentenceEnglish = "today",
+    ),
+    VocabWord(
+      id = "a_subarashii", kanji = "素晴らしい", reading = "すばらしい", romaji = "subarashii",
+      english = "wonderful", jlptLevel = JlptLevel.N4, wordType = WordType.I_ADJECTIVE,
+      sentenceTemplateKanji = "今日の演奏は___。", sentenceTemplateKana = "きょうのえんそうは___。", sentenceEnglish = "today's performance",
+    ),
+    VocabWord(
+      id = "a_osoroshii", kanji = "恐ろしい", reading = "おそろしい", romaji = "osoroshii",
+      english = "terrible / dreadful", jlptLevel = JlptLevel.N3, wordType = WordType.I_ADJECTIVE,
+      sentenceTemplateKanji = "夜の森は___。", sentenceTemplateKana = "よるのもりは___。", sentenceEnglish = "the forest at night",
+    ),
+    VocabWord(
+      id = "a_shitashii", kanji = "親しい", reading = "したしい", romaji = "shitashii",
+      english = "close / intimate", jlptLevel = JlptLevel.N3, wordType = WordType.I_ADJECTIVE,
+      sentenceTemplateKanji = "二人の関係は___。", sentenceTemplateKana = "ふたりのかんけいは___。", sentenceEnglish = "their relationship",
+    ),
+    VocabWord(
+      id = "a_kuwashii", kanji = "詳しい", reading = "くわしい", romaji = "kuwashii",
+      english = "detailed / knowledgeable", jlptLevel = JlptLevel.N3, wordType = WordType.I_ADJECTIVE,
+      sentenceTemplateKanji = "その説明は___。", sentenceTemplateKana = "そのせつめいは___。", sentenceEnglish = "that explanation",
+    ),
+    VocabWord(
+      id = "a_hageshii", kanji = "激しい", reading = "はげしい", romaji = "hageshii",
+      english = "intense / severe", jlptLevel = JlptLevel.N3, wordType = WordType.I_ADJECTIVE,
+      sentenceTemplateKanji = "今日の風は___。", sentenceTemplateKana = "きょうのかぜは___。", sentenceEnglish = "today's wind",
+    ),
+    VocabWord(
+      id = "na_yuumei", kanji = "有名", reading = "ゆうめい", romaji = "yuumei",
+      english = "famous", jlptLevel = JlptLevel.N5, wordType = WordType.NA_ADJECTIVE,
+      sentenceTemplateKanji = "このお寺は___。", sentenceTemplateKana = "このおてらは___。", sentenceEnglish = "this temple",
+    ),
+    VocabWord(
+      id = "na_taisetsu", kanji = "大切", reading = "たいせつ", romaji = "taisetsu",
+      english = "important / precious", jlptLevel = JlptLevel.N5, wordType = WordType.NA_ADJECTIVE,
+      sentenceTemplateKanji = "家族の思い出は___。", sentenceTemplateKana = "かぞくのおもいでは___。", sentenceEnglish = "family memories",
+    ),
+    VocabWord(
+      id = "na_shinsetsu", kanji = "親切", reading = "しんせつ", romaji = "shinsetsu",
+      english = "kind / helpful", jlptLevel = JlptLevel.N4, wordType = WordType.NA_ADJECTIVE,
+      sentenceTemplateKanji = "あの店員は___。", sentenceTemplateKana = "あのてんいんは___。", sentenceEnglish = "that store clerk",
+    ),
+    VocabWord(
+      id = "na_anzen", kanji = "安全", reading = "あんぜん", romaji = "anzen",
+      english = "safe", jlptLevel = JlptLevel.N4, wordType = WordType.NA_ADJECTIVE,
+      sentenceTemplateKanji = "この道は___。", sentenceTemplateKana = "このみちは___。", sentenceEnglish = "this road",
+    ),
+    VocabWord(
+      id = "na_teinei", kanji = "丁寧", reading = "ていねい", romaji = "teinei",
+      english = "polite / careful", jlptLevel = JlptLevel.N4, wordType = WordType.NA_ADJECTIVE,
+      sentenceTemplateKanji = "彼の言葉は___。", sentenceTemplateKana = "かれのことばは___。", sentenceEnglish = "his words",
+    ),
+    VocabWord(
+      id = "na_kaiteki", kanji = "快適", reading = "かいてき", romaji = "kaiteki",
+      english = "comfortable", jlptLevel = JlptLevel.N3, wordType = WordType.NA_ADJECTIVE,
+      sentenceTemplateKanji = "新しい部屋は___。", sentenceTemplateKana = "あたらしいへやは___。", sentenceEnglish = "the new room",
+    ),
+    VocabWord(
+      id = "na_seikaku", kanji = "正確", reading = "せいかく", romaji = "seikaku",
+      english = "accurate / exact", jlptLevel = JlptLevel.N3, wordType = WordType.NA_ADJECTIVE,
+      sentenceTemplateKanji = "時計の時間は___。", sentenceTemplateKana = "とけいのじかんは___。", sentenceEnglish = "the clock's time",
+    ),
+    VocabWord(
+      id = "na_nigate", kanji = "苦手", reading = "にがて", romaji = "nigate",
+      english = "weak at / poor at", jlptLevel = JlptLevel.N3, wordType = WordType.NA_ADJECTIVE,
+      sentenceTemplateKanji = "私は数学が___。", sentenceTemplateKana = "わたしはすうがくが___。", sentenceEnglish = "mathematics",
+    ),
+    VocabWord(
+      id = "n_shigoto", kanji = "仕事", reading = "しごと", romaji = "shigoto",
+      english = "work / job", jlptLevel = JlptLevel.N5, wordType = WordType.NOUN,
+      sentenceTemplateKanji = "今日の予定は___。", sentenceTemplateKana = "きょうのよていは___。", sentenceEnglish = "today's schedule",
+    ),
+    VocabWord(
+      id = "n_shiken", kanji = "試験", reading = "しけん", romaji = "shiken",
+      english = "exam / test", jlptLevel = JlptLevel.N4, wordType = WordType.NOUN,
+      sentenceTemplateKanji = "来週の月曜日は___。", sentenceTemplateKana = "らいしゅうのげつようびは___。", sentenceEnglish = "next Monday",
+    ),
+    VocabWord(
+      id = "n_keiken", kanji = "経験", reading = "けいけん", romaji = "keiken",
+      english = "experience", jlptLevel = JlptLevel.N4, wordType = WordType.NOUN,
+      sentenceTemplateKanji = "海外の生活はいい___。", sentenceTemplateKana = "かいがいのせいかつはいい___。", sentenceEnglish = "life abroad",
+    ),
+    VocabWord(
+      id = "n_shumi", kanji = "趣味", reading = "しゅみ", romaji = "shumi",
+      english = "hobby", jlptLevel = JlptLevel.N4, wordType = WordType.NOUN,
+      sentenceTemplateKanji = "料理は私の___。", sentenceTemplateKana = "りょうりはわたしの___。", sentenceEnglish = "cooking",
+    ),
+    VocabWord(
+      id = "n_kaji", kanji = "火事", reading = "かじ", romaji = "kaji",
+      english = "fire (accident)", jlptLevel = JlptLevel.N4, wordType = WordType.NOUN,
+      sentenceTemplateKanji = "あの煙は___。", sentenceTemplateKana = "あのけむりは___。", sentenceEnglish = "that smoke",
+    ),
+    VocabWord(
+      id = "n_himitsu", kanji = "秘密", reading = "ひみつ", romaji = "himitsu",
+      english = "secret", jlptLevel = JlptLevel.N3, wordType = WordType.NOUN,
+      sentenceTemplateKanji = "この計画は___。", sentenceTemplateKana = "このけいかくは___。", sentenceEnglish = "this plan",
+    ),
+    VocabWord(
+      id = "n_genkai", kanji = "限界", reading = "げんかい", romaji = "genkai",
+      english = "limit", jlptLevel = JlptLevel.N3, wordType = WordType.NOUN,
+      sentenceTemplateKanji = "今の体力ではもう___。", sentenceTemplateKana = "いまのたいりょくではもう___。", sentenceEnglish = "at current stamina",
+    ),
+    VocabWord(
+      id = "n_mokuteki", kanji = "目的", reading = "もくてき", romaji = "mokuteki",
+      english = "purpose / goal", jlptLevel = JlptLevel.N3, wordType = WordType.NOUN,
+      sentenceTemplateKanji = "これが今回の___。", sentenceTemplateKana = "これがこんかいの___。", sentenceEnglish = "this time's purpose",
+    ),
   )
 
   fun findById(id: String): VocabWord? = allWords.firstOrNull { it.id == id }

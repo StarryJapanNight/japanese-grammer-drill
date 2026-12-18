@@ -179,4 +179,29 @@ class ConjugationEngineTest {
       }
     }
   }
+
+  @Test
+  fun vocabularyCatalogHas195UniqueWordsThatConjugateCleanly() {
+    val words = VocabularyCatalog.allWords
+    assertEquals(195, words.size)
+    assertEquals(195, words.map { it.id }.toSet().size)
+    for (word in words) {
+      assertTrue("Missing blank in kanji template for ${word.id}", word.sentenceTemplateKanji.contains("___"))
+      assertTrue("Missing blank in kana template for ${word.id}", word.sentenceTemplateKana.contains("___"))
+    }
+    val kariru = VocabularyCatalog.findById("v_kariru")!!
+    assertEquals("借りない", ConjugationEngine.conjugate(kariru, GrammarCatalog.findById("n5_nai")!!).kanjiForm)
+    val nugu = VocabularyCatalog.findById("v_nugu")!!
+    assertEquals("脱いで", ConjugationEngine.conjugate(nugu, GrammarCatalog.findById("n5_te")!!).kanjiForm)
+    val yoyaku = VocabularyCatalog.findById("v_yoyakusuru")!!
+    assertEquals("予約できる", ConjugationEngine.conjugate(yoyaku, GrammarCatalog.findById("n4_potential")!!).kanjiForm)
+    val utsukushii = VocabularyCatalog.findById("a_utsukushii")!!
+    assertEquals("美しくない", ConjugationEngine.conjugate(utsukushii, GrammarCatalog.findById("n5_nai")!!).kanjiForm)
+    val kaiteki = VocabularyCatalog.findById("na_kaiteki")!!
+    val kaitekiNai = ConjugationEngine.conjugate(kaiteki, GrammarCatalog.findById("n5_nai")!!)
+    assertEquals("快適じゃない", kaitekiNai.kanjiForm)
+    assertTrue(kaitekiNai.acceptedKanjiVariants.contains("快適ではない"))
+    val genkai = VocabularyCatalog.findById("n_genkai")!!
+    assertEquals("限界だった", ConjugationEngine.conjugate(genkai, GrammarCatalog.findById("n5_ta")!!).kanjiForm)
+  }
 }
